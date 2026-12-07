@@ -18,6 +18,10 @@
       "import": "./src/ws-client.mjs",
       "types": "./src/ws-client.d.mts"
     },
+    "./session": {
+      "import": "./src/session.mjs",
+      "types": "./src/session.d.mts"
+    },
     "./handover": {
       "import": "./src/handover.mjs",
       "types": "./src/handover.d.mts"
@@ -36,5 +40,5 @@
   },
   "type": "module",
   "types": "src/index.d.mts",
-  "version": "0.3.0"
+  "version": "0.4.0"
 }

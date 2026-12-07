@@ -13,6 +13,7 @@ export declare class WsClient {
   events?: Array<{ method: string; threadId: string | null; turnId: string | null; turnStatus: string | null }>;
   onNotification: ((msg: AppServerMessage) => void) | null;
   onServerRequest: ((msg: AppServerMessage) => void) | null;
+  onClose: (() => void) | null;
   connect(urlString: string, token: string, timeoutMs?: number): Promise<void>;
   sendJson(obj: Record<string, any>): void;
   call(method: string, params?: Record<string, any>, timeoutMs?: number): Promise<any>;

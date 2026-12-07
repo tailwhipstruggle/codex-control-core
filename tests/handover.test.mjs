@@ -100,3 +100,25 @@ test('checkinViaServer + checkoutViaServer round trip', async () => {
   assert.equal(out.resumed, true);
   assert.equal(ws.loaded.has(THREAD), true);
 });
+
+// Regression (2026-12-07 review): when the archive does not unload
+// the thread, check-in must roll the archive back before throwing,
+// or the thread stays archived and invisible although its holder
+// never released it.
+function fakeWsStuck() {
+  const calls = [];
+  return {
+    calls,
+    async call(method) {
+      calls.push(method);
+      if (method === 'thread/loaded/list') return { data: [THREAD] }; // still loaded
+      return {};
+    },
+  };
+}
+
+test('checkinViaServer: unconfirmed release rolls back the archive', async () => {
+  const ws = fakeWsStuck();
+  await assert.rejects(() => checkinViaServer(ws, THREAD), /handover_release_unconfirmed/);
+  assert.deepEqual(ws.calls, ['thread/archive', 'thread/loaded/list', 'thread/unarchive']);
+});

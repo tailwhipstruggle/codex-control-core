@@ -43,6 +43,6 @@ test('rolloutSummary counts turns, roles, and texts', async () => {
 });
 
 test('rolloutSummary reports a missing thread plainly', async () => {
-  const s = await rolloutSummary('<thread-id>');
+  const s = await rolloutSummary('00000000-0000-4000-8000-000000000000');
   assert.deepEqual(s, { found: false });
 });
