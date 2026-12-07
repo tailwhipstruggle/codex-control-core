@@ -7,9 +7,12 @@ import { join } from 'node:path';
 
 const THREAD = '0192test-0000-4000-8000-0000000000aa';
 
-// findRollout reads homedir(); point HOME at the fixture before import.
+// findRollout reads homedir(); point HOME (POSIX) and USERPROFILE
+// (Windows) at the fixture before import — os.homedir() uses
+// USERPROFILE on Windows and ignores HOME there.
 const home = mkdtempSync(join(tmpdir(), 'core-rollout-'));
 process.env.HOME = home;
+process.env.USERPROFILE = home;
 const dir = join(home, '.codex', 'sessions', '2026', '12', '07');
 mkdirSync(dir, { recursive: true });
 const rows = [
