@@ -32,6 +32,9 @@ module. Unit tests: `npm test`.
 
 ## Changelog
 
+- **0.2.1** (2026-12-07) — declarations renamed `.d.ts` → `.d.mts` so
+  NodeNext-resolution TypeScript consumers (the Anywhere connector)
+  resolve them beside the `.mjs` modules.
 - **0.2.0** (2026-12-07) — `FrameReader` + `encodeFrame` exported (the
   fork's `NativeFrameReader` ported back; `PipeClient` now parses
   through it). `connectAppServer` accepts `onNotification` /

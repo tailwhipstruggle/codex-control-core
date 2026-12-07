@@ -127,7 +127,7 @@ export class WsClient {
   close() { try { this.sock?.destroy(); } catch {} }
 }
 
-export async function connectAppServer({ url, token, clientName = 'codex-control', clientVersion = '0.2.0', onNotification = null, onServerRequest = null }) {
+export async function connectAppServer({ url, token, clientName = 'codex-control', clientVersion = '0.2.1', onNotification = null, onServerRequest = null }) {
   if (!/^[A-Za-z0-9._~-]{32,4096}$/.test(String(token || ''))) throw new Error('app_server_auth_invalid');
   const ws = new WsClient();
   ws.onNotification = onNotification;
