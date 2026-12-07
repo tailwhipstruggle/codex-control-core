@@ -47,6 +47,9 @@ module. Unit tests: `npm test`.
 
 - `src/pipe-client.mjs` — `PipeClient`, `FrameReader`, `encodeFrame`, `discoverAppToolsPipe`, `callToolRaw`, `parsePayload`
 - `src/ws-client.mjs` — `WsClient`, `connectAppServer`
+- `src/session.mjs` — `AppServerSession` (persistent connection, event-driven turn waits)
 - `src/rollout.mjs` — `findRollout`, `rolloutSummary`, `textOf`
+- `src/handover.mjs` — writer-lock helpers, check-in/check-out
 - `src/index.mjs` — public surface
-- `tests/` — frame codec and rollout fixture tests (`node --test`)
+- `tests/` — frame codec, rollout, session, and handover tests (`node --test`)
+- `docs/SETUP.md` — consuming the library, module map, protocol facts
