@@ -20,17 +20,30 @@ Protocol only — no product policy. Callers supply their own caller
 identity, guardrails, and credential locations.
 
 **Consumers:** Codex MCP Bridge (Muse specifics; vendors these modules
-under `src/helper/core/`) and, when its development resumes, the Codex
-Anywhere GUI (which today carries its own TypeScript implementation of
-the same protocols — the fork was this code's donor and reference).
+under `src/helper/core/`) and the Codex Anywhere GUI (its connector's
+pipe frame codec runs on this core since v0.2.0; its discovery and
+shared-server transport remain fork-side for now — see the fork's
+`vendor/codex-control-core/README.md`).
 
 **Status:** Extracted from the verified Codex MCP Bridge helper on
 2026-12-07 (milestones T1–T6 all passed against this code). Zero
-dependencies, no build step.
+dependencies, no build step. TypeScript declarations ship beside every
+module. Unit tests: `npm test`.
+
+## Changelog
+
+- **0.2.0** (2026-12-07) — `FrameReader` + `encodeFrame` exported (the
+  fork's `NativeFrameReader` ported back; `PipeClient` now parses
+  through it). `connectAppServer` accepts `onNotification` /
+  `onServerRequest` hooks and `WsClient` gains `respond` /
+  `respondError` for answering server→client requests (approvals).
+  TypeScript declarations for all modules. Unit tests added.
+- **0.1.0** (2026-12-07) — initial extraction from the bridge helper.
 
 ## Layout
 
-- `src/pipe-client.mjs` — `PipeClient`, `discoverAppToolsPipe`, `callToolRaw`, `parsePayload`
+- `src/pipe-client.mjs` — `PipeClient`, `FrameReader`, `encodeFrame`, `discoverAppToolsPipe`, `callToolRaw`, `parsePayload`
 - `src/ws-client.mjs` — `WsClient`, `connectAppServer`
 - `src/rollout.mjs` — `findRollout`, `rolloutSummary`, `textOf`
 - `src/index.mjs` — public surface
+- `tests/` — frame codec and rollout fixture tests (`node --test`)
